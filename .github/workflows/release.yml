@@ -158,7 +158,7 @@ jobs:
       # the game build above made (the Release config). Its POST_BUILD copies the
       # three DLLs into d3engine/, where q2rtx.exe loads them from.
       - name: Checkout dhewm3 1.5.5
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
         with:
           repository: dhewm/dhewm3
           ref: 1.5.5

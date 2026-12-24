@@ -21,12 +21,12 @@ jobs:
 
     steps:
     - name: Setup variables
-      uses: actions/github-script@v6
+      uses: actions/github-script@v8
       with:
         script: core.exportVariable('GITHUB_SHA_SHORT', context.sha.substring(0, 7))
 
     - name: Checkout repository
-      uses: actions/checkout@v3
+      uses: actions/checkout@v6
       with:
         submodules: true
         # full history, so the tags are there for the version (cmake/mod_version.cmake)
@@ -36,7 +36,7 @@ jobs:
     # repository, so the SDK is cloned and DLSS_SDK2_PATH is pointed at it.
     # Without this, configure failed outright with a FATAL_ERROR.
     - name: Checkout NVIDIA DLSS SDK
-      uses: actions/checkout@v3
+      uses: actions/checkout@v6
       with:
         repository: NVIDIA/DLSS
         path: DLSS_SDK
@@ -140,7 +140,7 @@ jobs:
     # the game build above made (the Release config). Its POST_BUILD copies the
     # three DLLs into d3engine/, where q2rtx.exe loads them from.
     - name: Checkout dhewm3 1.5.5
-      uses: actions/checkout@v3
+      uses: actions/checkout@v6
       with:
         repository: dhewm/dhewm3
         ref: 1.5.5
@@ -262,19 +262,19 @@ jobs:
 
     steps:
     - name: Setup variables
-      uses: actions/github-script@v6
+      uses: actions/github-script@v8
       with:
         script: core.exportVariable('GITHUB_SHA_SHORT', context.sha.substring(0, 7))
 
     - name: Checkout repository
-      uses: actions/checkout@v3
+      uses: actions/checkout@v6
       with:
         submodules: true
         # full history, so the tags are there for the version (cmake/mod_version.cmake)
         fetch-depth: 0
 
     - name: Checkout NVIDIA DLSS SDK
-      uses: actions/checkout@v3
+      uses: actions/checkout@v6
       with:
         repository: NVIDIA/DLSS
         path: DLSS_SDK
