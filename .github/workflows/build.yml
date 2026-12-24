@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   build-windows:
+    timeout-minutes: 120
     runs-on: windows-latest
 
     steps:
@@ -229,6 +230,7 @@ jobs:
     - name: Upload
       uses: actions/upload-artifact@v4
       with:
+        retention-days: 5
         name: q2rtx-windows-${{env.GITHUB_SHA_SHORT}}
         path: |
           q2rtx.exe
@@ -257,6 +259,7 @@ jobs:
   # in two files, Win32-only Vulkan extensions, headers MSVC includes for you.
   # DLSS is built here too: the SDK ships a Linux NGX library and runtimes.
   build-linux-x64:
+    timeout-minutes: 120
     runs-on: ubuntu-latest
     container: registry.gitlab.steamos.cloud/steamrt/soldier/sdk:latest
 
@@ -292,6 +295,7 @@ jobs:
     - name: Upload
       uses: actions/upload-artifact@v4
       with:
+        retention-days: 5
         name: q2rtx-linux-x64-${{env.GITHUB_SHA_SHORT}}
         path: |
           q2rtx

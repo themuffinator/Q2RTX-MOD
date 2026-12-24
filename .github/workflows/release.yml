@@ -37,6 +37,7 @@ env:
 
 jobs:
   package-windows:
+    timeout-minutes: 180
     runs-on: windows-latest
 
     # Needed for `gh release create` / `upload` with the built-in token.
